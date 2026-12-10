@@ -1,0 +1,1 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {estimate} from '../public/estimate.mjs';test('exact cents',()=>assert.deepEqual(estimate('10.10','2.20'),{netMinor:790,verified:false,executionAuthorized:false}));test('negative margin',()=>assert.equal(estimate('1','2').netMinor,-100));test('invalid input',()=>assert.throws(()=>estimate('-1','0')));
