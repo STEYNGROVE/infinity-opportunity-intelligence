@@ -1,0 +1,1 @@
+function minor(v){if(typeof v!=='string'||!/^\d{1,10}(\.\d{1,2})?$/.test(v))throw new Error('Invalid amount');const [a,b='']=v.split('.');return Number(a)*100+Number(b.padEnd(2,'0'));}export function estimate(revenue,cost){return {netMinor:minor(revenue)-minor(cost),verified:false,executionAuthorized:false};}
